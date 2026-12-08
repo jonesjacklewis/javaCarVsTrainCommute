@@ -11,6 +11,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 import com.jackljones.trainordrive.cost.Frequency;
 import com.jackljones.trainordrive.cost.Period;
+import com.jackljones.trainordrive.cost.Railcard;
 import com.jackljones.trainordrive.geo.Route;
 
 public class AppTest {
@@ -58,5 +59,39 @@ public class AppTest {
                 2500, 1200, 345000, 165600);
 
         assertTrue(report.endsWith("Train is cheaper by £1,794.00 a year"), report);
+    }
+
+    @Test
+    void railcardReport_WorthItTwiceAMonth() {
+        var report = App.railcardReport(2450, Railcard.TWENTY_SIX_TO_THIRTY, false, new Frequency(2, Period.MONTH));
+
+        assertTrue(report.startsWith("With a 26-30 Railcard (£35.00 a year)"), report);
+        assertTrue(report.contains("£16.33 instead of £24.50, saving £8.17 a trip"), report);
+        assertTrue(report.contains("after 5 trips (you make 24 a year)"), report);
+        assertTrue(report.endsWith("Worth it: saves £161.08 a year after paying for the card"), report);
+    }
+
+    @Test
+    void railcardReport_NotWorthItOnceAQuarter() {
+        var report = App.railcardReport(2450, Railcard.TWENTY_SIX_TO_THIRTY, false, new Frequency(1, Period.QUARTER));
+
+        assertTrue(report.contains("after 5 trips (you make 4 a year)"), report);
+        assertTrue(report.endsWith("Not worth it: you'd lose £2.32 a year"), report);
+    }
+
+    @Test
+    void railcardReport_MentionsTheMinimumFare() {
+        var report = App.railcardReport(1500, Railcard.TWENTY_SIX_TO_THIRTY, true, new Frequency(3, Period.WEEK));
+
+        assertTrue(report.contains("£12.00 instead of £15.00"), report);
+        assertTrue(report.contains("held at the £12.00 minimum fare before 10am"), report);
+    }
+
+    @Test
+    void railcardReport_NeverPaysBackOnACheapEarlyFare() {
+        var report = App.railcardReport(900, Railcard.TWENTY_SIX_TO_THIRTY, true, new Frequency(2, Period.MONTH));
+
+        assertTrue(report.contains("£9.00, with no discount (the £12.00 minimum fare before 10am)"), report);
+        assertTrue(report.endsWith("Not worth it: it would never pay for itself on this fare"), report);
     }
 }

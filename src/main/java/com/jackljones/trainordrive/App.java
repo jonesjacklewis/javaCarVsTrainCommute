@@ -41,6 +41,13 @@ public class App implements Callable<Integer> {
     @Option(names = "--station-parking", defaultValue = "0", description = "Station parking per day, in pounds")
     BigDecimal stationParkingPounds;
 
+    @Option(names = "--railcard", description = "Check whether a railcard is worth it: 16-17, 16-25, 26-30, senior, veterans or disabled")
+    String railcard;
+
+    @Option(names = { "--before-10am", "--before-ten-am" },
+            description = "Your train leaves before 10am on a weekday (some railcards have a £12 minimum fare then)")
+    boolean beforeTenAm;
+
     PostcodeClient postcodeClient;
 
     public App() {
@@ -63,6 +70,9 @@ public class App implements Callable<Integer> {
             var routeClient = new RouteClient(apiKey);
             var frequency = Frequency.parse(every);
 
+            // Read the railcard before any network calls, so a typo fails straight away
+            Railcard card = (railcard == null || railcard.isBlank()) ? null : Railcard.fromString(railcard);
+
             var fromCoordinates = postcodeClient.lookup(from);
             var toCoordinates = postcodeClient.lookup(to);
 
@@ -83,6 +93,11 @@ public class App implements Callable<Integer> {
 
             System.out.println(report(from, to, routeThere, routeBack, frequency,
                     carCostPerDay, trainCostPerDay, carCostPerYear, trainCostPerYear));
+
+            if (card != null) {
+                System.out.println();
+                System.out.println(railcardReport(toPence(farePounds), card, beforeTenAm, frequency));
+            }
 
             return 0;
         } catch (IOException | IllegalArgumentException e) {
@@ -124,6 +139,46 @@ public class App implements Callable<Integer> {
             lines.append("Train is cheaper by ").append(toPounds(carPerYear - trainPerYear)).append(" a year");
         } else {
             lines.append("Car and train cost the same");
+        }
+
+        return lines.toString();
+    }
+
+    // The "is a railcard worth it?" section, also built as one string for testing
+    static String railcardReport(long farePence, Railcard card, boolean beforeTenAm, Frequency frequency) {
+        long discounted = card.discountedFarePence(farePence, beforeTenAm);
+        long savingPerTrip = farePence - discounted;
+        var payBack = CostCalculator.tripsToPayBack(farePence, card, beforeTenAm);
+        long savingPerYear = CostCalculator.railcardSavingPerYearPence(farePence, card, beforeTenAm, frequency);
+
+        var lines = new StringBuilder();
+        lines.append(String.format("With a %s (%s a year)%n", card.label(), toPounds(card.pricePence())));
+
+        if (payBack.isEmpty()) {
+            lines.append(String.format("%-11s%s, with no discount", "Fare", toPounds(farePence)));
+            if (beforeTenAm && card.minimumFareBefore10amPence() > 0) {
+                lines.append(String.format(" (the %s minimum fare before 10am)", toPounds(card.minimumFareBefore10amPence())));
+            }
+            lines.append(String.format("%n%-11sNot worth it: it would never pay for itself on this fare", "Verdict"));
+            return lines.toString();
+        }
+
+        lines.append(String.format("%-11s%s instead of %s, saving %s a trip%n",
+                "Fare", toPounds(discounted), toPounds(farePence), toPounds(savingPerTrip)));
+        if (beforeTenAm && discounted == card.minimumFareBefore10amPence()) {
+            lines.append(String.format("%-11sheld at the %s minimum fare before 10am%n", "", toPounds(discounted)));
+        }
+        lines.append(String.format("%-11safter %d trips (you make %d a year)%n",
+                "Pays back", payBack.getAsInt(), frequency.tripsPerYear()));
+
+        if (savingPerYear > 0) {
+            lines.append(String.format("%-11sWorth it: saves %s a year after paying for the card",
+                    "Verdict", toPounds(savingPerYear)));
+        } else if (savingPerYear < 0) {
+            lines.append(String.format("%-11sNot worth it: you'd lose %s a year",
+                    "Verdict", toPounds(-savingPerYear)));
+        } else {
+            lines.append(String.format("%-11sBreaks even: it saves exactly what it costs", "Verdict"));
         }
 
         return lines.toString();
