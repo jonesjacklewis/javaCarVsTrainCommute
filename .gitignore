@@ -1,0 +1,30 @@
+# Secrets
+.env
+
+# Maven build output
+target/
+dependency-reduced-pom.xml
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+buildNumber.properties
+
+# Java
+*.class
+*.log
+hs_err_pid*
+replay_pid*
+
+# IDEs and editors
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+
+# macOS
+.DS_Store
