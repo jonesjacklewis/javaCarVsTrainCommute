@@ -1,0 +1,139 @@
+{
+    "bbox": [
+        -0.140618,
+        51.500403,
+        -0.128946,
+        51.5034
+    ],
+    "metadata": {
+        "query": {
+            "coordinates": [
+                [
+                    -0.141563,
+                    51.50101
+                ],
+                [
+                    -0.12767,
+                    51.503541
+                ]
+            ],
+            "format": "json",
+            "profile": "driving-car",
+            "profileName": "driving-car"
+        },
+        "attribution": "openrouteservice.org | OpenStreetMap contributors",
+        "engine": {
+            "build_date": "2026-11-18T10:33:03Z",
+            "graph_date": "2026-11-30T00:40:22Z",
+            "osm_date": "2026-11-29T00:00:00Z",
+            "version": "10.1.1"
+        },
+        "service": "routing",
+        "system_message": "Please note that the URL api.openrouteservice.org has been deprecated. All information available at ask.openrouteservice.org",
+        "timestamp": 1796737257486
+    },
+    "routes": [
+        {
+            "bbox": [
+                -0.140618,
+                51.500403,
+                -0.128946,
+                51.5034
+            ],
+            "geometry": "gwiyHzmZ]M_@SSYCKAYFSjAmAv@aADMJMNk@@Gm@aM{Bwd@Cm@AiACUc@EIKIAuCScAQi@SgBsAF]",
+            "segments": [
+                {
+                    "distance": 1083.5,
+                    "duration": 184.8,
+                    "steps": [
+                        {
+                            "distance": 36.8,
+                            "duration": 9.6,
+                            "instruction": "Head north on Spur Road",
+                            "name": "Spur Road",
+                            "type": 11,
+                            "way_points": [
+                                0,
+                                2
+                            ]
+                        },
+                        {
+                            "distance": 125.1,
+                            "duration": 21.4,
+                            "instruction": "Keep right",
+                            "name": "-",
+                            "type": 13,
+                            "way_points": [
+                                2,
+                                8
+                            ]
+                        },
+                        {
+                            "distance": 31.9,
+                            "duration": 7.6,
+                            "instruction": "Keep left onto Spur Road",
+                            "name": "Spur Road",
+                            "type": 12,
+                            "way_points": [
+                                8,
+                                11
+                            ]
+                        },
+                        {
+                            "distance": 634.1,
+                            "duration": 79.1,
+                            "instruction": "Turn slight left onto Birdcage Walk",
+                            "name": "Birdcage Walk",
+                            "type": 4,
+                            "way_points": [
+                                11,
+                                17
+                            ]
+                        },
+                        {
+                            "distance": 243.7,
+                            "duration": 58.5,
+                            "instruction": "Turn left onto Horse Guards Road",
+                            "name": "Horse Guards Road",
+                            "type": 0,
+                            "way_points": [
+                                17,
+                                24
+                            ]
+                        },
+                        {
+                            "distance": 11.8,
+                            "duration": 8.5,
+                            "instruction": "Turn right",
+                            "name": "-",
+                            "type": 1,
+                            "way_points": [
+                                24,
+                                25
+                            ]
+                        },
+                        {
+                            "distance": 0.0,
+                            "duration": 0.0,
+                            "instruction": "Arrive at your destination, on the left",
+                            "name": "-",
+                            "type": 10,
+                            "way_points": [
+                                25,
+                                25
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "summary": {
+                "distance": 1083.5,
+                "duration": 184.8
+            },
+            "way_points": [
+                0,
+                25
+            ]
+        }
+    ]
+}
