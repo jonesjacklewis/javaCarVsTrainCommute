@@ -3,8 +3,9 @@ package com.jackljones.trainordrive.calculator;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import com.jackljones.trainordrive.cost.CarCommute;
+import com.jackljones.trainordrive.cost.Frequency;
+import com.jackljones.trainordrive.cost.Period;
 import com.jackljones.trainordrive.cost.TrainCommute;
-import com.jackljones.trainordrive.calculator.CostCalculator;
 
 import org.junit.jupiter.api.Test;
 
@@ -49,5 +50,29 @@ public class CostCalculatorTest {
     @Test
     public void carCommute_RejectsZeroMiles() {
         assertThrows(IllegalArgumentException.class, () -> new CarCommute(0, 10, 40, 150));
+    }
+
+    @Test
+    public void yearlyCostPence_TwicePerWeek() {
+        var cost = CostCalculator.yearlyCostPence(150, new Frequency(2, Period.WEEK));
+        assertEquals(13800, cost); // 150 * 2 * 46 = 13800
+    }
+
+    @Test
+    public void yearlyCostPence_TwicePerMonth() {
+        var cost = CostCalculator.yearlyCostPence(150, new Frequency(2, Period.MONTH));
+        assertEquals(3600, cost); // 150 * 2 * 12 = 3600
+    }
+
+    @Test
+    public void yearlyCostPence_TwicePerQuarter() {
+        var cost = CostCalculator.yearlyCostPence(150, new Frequency(2, Period.QUARTER));
+        assertEquals(1200, cost); // 150 * 2 * 4 = 1200
+    }
+
+    @Test
+    public void yearlyCostPence_TwicePerYear() {
+        var cost = CostCalculator.yearlyCostPence(150, new Frequency(2, Period.YEAR));
+        assertEquals(300, cost); // 150 * 2 * 1 = 300
     }
 }

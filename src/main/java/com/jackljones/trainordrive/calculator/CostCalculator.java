@@ -1,6 +1,7 @@
 package com.jackljones.trainordrive.calculator;
 
 import com.jackljones.trainordrive.cost.CarCommute;
+import com.jackljones.trainordrive.cost.Frequency;
 import com.jackljones.trainordrive.cost.TrainCommute;
 
 /**
@@ -42,5 +43,15 @@ public class CostCalculator {
         long stationParkingPence = commute.stationParkingPence();
 
         return returnFarePence + stationParkingPence;
+    }
+
+    /**
+     * Calculates the yearly cost of a commute based on the cost per trip and frequency.
+     * @param costPerTripPence the cost of a single trip, in pence
+     * @param frequency the frequency of the trips
+     * @return the total yearly cost, in pence
+     */
+    public static long yearlyCostPence(long costPerTripPence, Frequency frequency) {
+        return costPerTripPence * frequency.tripsPerYear();
     }
 }
