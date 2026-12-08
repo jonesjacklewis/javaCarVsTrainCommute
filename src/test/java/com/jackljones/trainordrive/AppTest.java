@@ -1,6 +1,7 @@
 package com.jackljones.trainordrive;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.math.BigDecimal;
@@ -12,6 +13,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 import com.jackljones.trainordrive.cost.Frequency;
 import com.jackljones.trainordrive.cost.Period;
 import com.jackljones.trainordrive.cost.Railcard;
+import com.jackljones.trainordrive.fuel.FuelEstimate;
 import com.jackljones.trainordrive.geo.Route;
 
 public class AppTest {
@@ -43,11 +45,12 @@ public class AppTest {
     void report_ShowsTheRouteCostsAndWinner() {
         var route = new Route(0.673, 3.08);
         var report = App.report(" sw1a 1aa", "SW1A  2AA", route, route, new Frequency(2, Period.MONTH),
-                20, 2450, 480, 58800);
+                139.9, "from --fuel-price", 20, 2450, 480, 58800);
 
         assertTrue(report.contains("SW1A 1AA → SW1A 2AA"), report);
         assertTrue(report.contains("0.7 miles there, 0.7 back"), report);
         assertTrue(report.contains("twice a month, so 24 trips a year"), report);
+        assertTrue(report.contains("139.9p a litre (from --fuel-price)"), report);
         assertTrue(report.contains("Train £588.00"), report);
         assertTrue(report.endsWith("Car is cheaper by £583.20 a year"), report);
     }
@@ -56,7 +59,7 @@ public class AppTest {
     void report_SaysWhenTheTrainIsCheaper() {
         var route = new Route(40, 50);
         var report = App.report("A1 1AA", "B2 2BB", route, route, new Frequency(3, Period.WEEK),
-                2500, 1200, 345000, 165600);
+                150.2, "average E10 price at 3 stations within 3 miles", 2500, 1200, 345000, 165600);
 
         assertTrue(report.endsWith("Train is cheaper by £1,794.00 a year"), report);
     }
@@ -93,5 +96,25 @@ public class AppTest {
 
         assertTrue(report.contains("£9.00, with no discount (the £12.00 minimum fare before 10am)"), report);
         assertTrue(report.endsWith("Not worth it: it would never pay for itself on this fare"), report);
+    }
+
+    @ParameterizedTest(name = "\"{0}\" → {1}")
+    @CsvSource({ "petrol, E10", "Petrol, E10", "' diesel ', B7_STANDARD", "e5, E5", "b7_premium, B7_PREMIUM",
+            "E10, E10" })
+    void fuelTypeCode_ReadsFriendlyNamesAndCodes(String fuel, String expected) {
+        assertEquals(expected, App.fuelTypeCode(fuel));
+    }
+
+    @Test
+    void fuelTypeCode_RejectsUnknownFuel() {
+        assertThrows(IllegalArgumentException.class, () -> App.fuelTypeCode("electric"));
+    }
+
+    @Test
+    void describeEstimate_ReadsNaturally() {
+        assertEquals("average E10 price at 3 stations within 3 miles",
+                App.describeEstimate(new FuelEstimate(150.2, 3, 3), "E10"));
+        assertEquals("average B7_STANDARD price at 1 station within 2.5 miles",
+                App.describeEstimate(new FuelEstimate(184.9, 1, 2.5), "B7_STANDARD"));
     }
 }

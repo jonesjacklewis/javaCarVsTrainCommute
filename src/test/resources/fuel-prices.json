@@ -1,0 +1,133 @@
+[
+  {
+    "node_id": "6bf6d49b4a4a11cb6286489c15d2dade0321d65c93a5eb06b4cfa45236d68744",
+    "public_phone_number": "+442085004727",
+    "trading_name": "SHELL CHIGWELL",
+    "fuel_prices": [
+      {
+        "fuel_type": "E5",
+        "price": 184.9,
+        "price_last_updated": "2026-12-03T16:04:08.000Z",
+        "price_change_effective_timestamp": "2026-12-03T16:01:00.000Z"
+      },
+      {
+        "fuel_type": "E10",
+        "price": 150.9,
+        "price_last_updated": "2026-12-08T14:25:04.000Z",
+        "price_change_effective_timestamp": "2026-12-08T14:22:00.000Z"
+      },
+      {
+        "fuel_type": "B7_STANDARD",
+        "price": 184.9,
+        "price_last_updated": "2026-12-08T14:25:04.000Z",
+        "price_change_effective_timestamp": "2026-12-08T14:22:00.000Z"
+      },
+      {
+        "fuel_type": "B7_PREMIUM",
+        "price": 209.9,
+        "price_last_updated": "2026-12-08T14:25:04.000Z",
+        "price_change_effective_timestamp": "2026-12-08T14:22:00.000Z"
+      }
+    ]
+  },
+  {
+    "node_id": "c62e24cb3e133dfec92a09651691d8b1f00521d77b2bac6a67e70356ab113e71",
+    "public_phone_number": "+442085504610",
+    "trading_name": "SHELL WOODFORD",
+    "fuel_prices": [
+      {
+        "fuel_type": "E5",
+        "price": 174.9,
+        "price_last_updated": "2026-12-03T16:10:43.000Z",
+        "price_change_effective_timestamp": "2026-12-03T16:07:00.000Z"
+      },
+      {
+        "fuel_type": "E10",
+        "price": 150.9,
+        "price_last_updated": "2026-12-08T14:33:03.000Z",
+        "price_change_effective_timestamp": "2026-12-08T14:30:00.000Z"
+      },
+      {
+        "fuel_type": "B7_STANDARD",
+        "price": 184.9,
+        "price_last_updated": "2026-12-08T14:33:03.000Z",
+        "price_change_effective_timestamp": "2026-12-08T14:30:00.000Z"
+      },
+      {
+        "fuel_type": "B7_PREMIUM",
+        "price": 209.9,
+        "price_last_updated": "2026-12-01T11:56:20.000Z",
+        "price_change_effective_timestamp": "2026-12-01T11:53:00.000Z"
+      }
+    ]
+  },
+  {
+    "node_id": "ec2939df84ad8c801eeda5e90521b5a5cf8fda3dc0a7a60c8d464b49203e5111",
+    "public_phone_number": "+442085039615",
+    "trading_name": "KS LONDON LTD",
+    "fuel_prices": [
+      {
+        "fuel_type": "E10",
+        "price": 148.8,
+        "price_last_updated": "2026-12-04T18:16:27.000Z",
+        "price_change_effective_timestamp": "2026-12-04T18:16:27.000Z"
+      },
+      {
+        "fuel_type": "B7_STANDARD",
+        "price": 182.8,
+        "price_last_updated": "2026-12-08T13:42:21.000Z",
+        "price_change_effective_timestamp": "2026-12-08T13:42:21.000Z"
+      }
+    ]
+  },
+  {
+    "node_id": "5c451e3ccff431a21a3bacfd50de002c3e69e0a4d71ef93c6ff9178908a86033",
+    "public_phone_number": "+441772792232",
+    "trading_name": "Sunshine Garages Limited",
+    "fuel_prices": [
+      {
+        "fuel_type": "E10",
+        "price": 151.9,
+        "price_last_updated": "2026-12-08T14:31:56.000Z",
+        "price_change_effective_timestamp": "2026-12-08T14:31:56.000Z"
+      },
+      {
+        "fuel_type": "B7_STANDARD",
+        "price": 185.9,
+        "price_last_updated": "2026-12-08T14:31:56.000Z",
+        "price_change_effective_timestamp": "2026-12-08T14:31:56.000Z"
+      }
+    ]
+  },
+  {
+    "node_id": "59fa556a1788832975b83ef9274cc781b980b728b1c1c9e0a5dad554dfeaabd0",
+    "public_phone_number": "+441977278353",
+    "trading_name": "GLASSHOUGHTON SERVICE STATION",
+    "fuel_prices": [
+      {
+        "fuel_type": "E5",
+        "price": 156.9,
+        "price_last_updated": "2026-12-08T14:37:38.000Z",
+        "price_change_effective_timestamp": "2026-12-08T14:37:38.000Z"
+      },
+      {
+        "fuel_type": "E10",
+        "price": 145.9,
+        "price_last_updated": "2026-12-08T14:37:38.000Z",
+        "price_change_effective_timestamp": "2026-12-08T14:37:38.000Z"
+      },
+      {
+        "fuel_type": "B7_STANDARD",
+        "price": 181.9,
+        "price_last_updated": "2026-12-08T14:37:38.000Z",
+        "price_change_effective_timestamp": "2026-12-08T14:37:38.000Z"
+      },
+      {
+        "fuel_type": "B7_PREMIUM",
+        "price": 191.9,
+        "price_last_updated": "2026-12-08T14:37:38.000Z",
+        "price_change_effective_timestamp": "2026-12-08T14:37:38.000Z"
+      }
+    ]
+  }
+]
